@@ -78,3 +78,19 @@ region_summary = df.groupby("region").agg(
 print("\nRevenue and Order Count by Region:")
 print(region_summary)
 #=================================================================
+# Exercise 7: Revenue by Product Category
+# A bar chart is appropriate for comparing revenue across categories.
+
+revenue_by_category = df.groupby("product_category")["revenue"].sum().reset_index()
+
+plt.figure(figsize=(10, 5))
+plt.bar(revenue_by_category["product_category"], revenue_by_category["revenue"])
+
+plt.title("Revenue by Product Category")
+plt.xlabel("Product Category")
+plt.ylabel("Total Revenue ($)")
+plt.xticks(rotation=45)
+
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
