@@ -1,3 +1,20 @@
+# ==========================================
+# Lab 15 Reflection
+# ==========================================
+
+# 1. The charts show revenue by region, monthly revenue trends,
+# and order revenue distribution. Clear titles and labels help
+# someone understand the main findings quickly.
+
+# 2. The South region generated the most revenue at $605,454.95.
+# November had $191,042.55 in revenue. The histogram helps show
+# how order revenue is distributed across the dataset.
+
+# 3. The most difficult part was grouping the data and creating
+# charts. The lab helped me understand how Python can summarize
+# sales data and display business findings visually.
+
+
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -94,3 +111,14 @@ plt.xticks(rotation=45)
 plt.tight_layout()
 plt.savefig("charts/q4_custom.png")
 plt.show()
+
+# Additional Analysis: Mean and Median Order Revenue
+
+mean_revenue = df["revenue"].mean()
+median_revenue = df["revenue"].median()
+
+print("\nMean Order Revenue:")
+print(round(mean_revenue, 2))
+
+print("\nMedian Order Revenue:")
+print(round(median_revenue, 2))
