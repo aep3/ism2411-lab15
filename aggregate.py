@@ -17,3 +17,39 @@ revenue_by_region = df.groupby("region")["revenue"].sum()
 print("\nTotal Revenue by Region:")
 print(revenue_by_region)
 
+# Exercise 2: Total revenue by month
+
+df["month"] = df["order_date"].dt.to_period("M")
+
+monthly_revenue = df.groupby("month")["revenue"].sum()
+
+print("\nTotal Revenue by Month:")
+print(monthly_revenue)
+
+# Exercise 3: Monthly revenue line chart
+
+monthly_revenue.plot(kind="line", marker="o", figsize=(10, 5))
+
+plt.title("Monthly Revenue Trend")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.xticks(rotation=45)
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig("charts/monthly_revenue.png")
+plt.show()
+
+# Exercise 4: Order size distribution
+
+plt.figure(figsize=(10, 5))
+
+plt.hist(df["revenue"], bins=20, edgecolor="black")
+
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+
+plt.tight_layout()
+plt.savefig("charts/order_distribution.png")
+plt.show()
