@@ -30,10 +30,24 @@ print(df.head())
 #=================================================================
 # Exercise 1: Total revenue by region
 
+# Exercise 1: Total Revenue by Region
+
 revenue_by_region = df.groupby("region")["revenue"].sum()
 
 print("\nTotal Revenue by Region:")
 print(revenue_by_region)
+
+# Create bar chart
+plt.figure(figsize=(8, 5))
+revenue_by_region.plot(kind="bar")
+
+plt.title("Total Revenue by Region")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
+
+plt.tight_layout()
+plt.savefig("charts/q1_revenue_by_region.png")
+plt.show()
 #=================================================================
 # Exercise 2: Total revenue by month
 
